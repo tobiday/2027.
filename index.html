@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#090d21">
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="lightBurst" class="light-burst" aria-hidden="true"></div>
+
+  <header class="sound-controls" aria-label="Điều khiển âm thanh">
+    <button id="soundToggle" class="icon-button" type="button" aria-label="Bật âm thanh">
+      <span class="sound-icon">♪</span>
+    </button>
+    <input id="volume" type="range" min="0" max="100" value="35" aria-label="Âm lượng">
+  </header>
+
+  <nav class="cinematic-controls" aria-label="Điều khiển trải nghiệm">
+    <button id="effectsToggle" class="mini-button active" type="button" aria-label="Tắt hiệu ứng">FX</button>
+    <button id="qualityButton" class="mini-button" type="button" aria-label="Chế độ chất lượng">HQ</button>
+    <button id="fullscreenButton" class="mini-button" type="button" aria-label="Toàn màn hình">⛶</button>
+    <button id="replayButton" class="mini-button" type="button" aria-label="Xem lại">↻</button>
+  </nav>
+
+  <main id="experience">
+    <section id="countdownScene" class="scene countdown-scene active" aria-label="Đếm ngược">
+      <div class="countdown-glow"></div>
+      <div id="countdownNumber" class="countdown-number">3</div>
+    </section>
+
+    <section id="waitingScene" class="scene waiting-scene" aria-label="Chờ đợi">
+      <div class="waiting-copy">
+        <p class="eyebrow">MIDNIGHT · 31 / 12 / 2026</p>
+        <p class="waiting-message">Khoảnh khắc bắt đầu một điều mới...</p>
+      </div>
+      <button id="continueButton" class="continue-button" type="button">
+        <span>TIẾP TỤC</span>
+      </button>
+    </section>
+
+    <section id="revealScene" class="scene reveal-scene" aria-label="Lời chúc năm mới">
+      <div class="reveal-title">
+        <p>HAPPY NEW YEAR</p>
+        <h1>2027</h1>
+      </div>
+    </section>
+
+    <section id="characterScene" class="scene character-scene" aria-label="Anh chàng với lá thư">
+      <div id="boy" class="boy" aria-label="Chàng trai đang cầm thư">
+        <div class="boy-shadow"></div>
+        <div class="head">
+          <div class="hair"></div>
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="face">
+            <div class="brow left"></div>
+            <div class="brow right"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="nose"></div>
+            <div class="smile"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+          </div>
+        </div>
+        <div class="scarf"></div>
+        <div class="body">
+          <div class="coat"></div>
+          <div class="shirt"></div>
+          <div class="arm left-arm"></div>
+          <div class="arm right-arm"></div>
+          <div class="hand left-hand"></div>
+          <div class="hand right-hand"></div>
+        </div>
+        <div class="legs">
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+        <button id="envelope" class="envelope" type="button" aria-label="Mở lá thư">
+          <span class="seal">♥</span>
+          <span class="flap"></span>
+        </button>
+      </div>
+
+      <div id="envelopeGuide" class="guidance-group envelope-guide" aria-hidden="true">
+        <div class="attention-ring"></div>
+        <div class="guidance-arrow">
+          <svg viewBox="0 0 130 44" role="presentation">
+            <defs>
+              <linearGradient id="envelopeArrowGold" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff8dc"/>
+                <stop offset=".55" stop-color="#f3ce78"/>
+                <stop offset="1" stop-color="#fff4bd"/>
+              </linearGradient>
+              <filter id="envelopeArrowGlow" x="-30%" y="-90%" width="160%" height="280%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path class="arrow-tail" d="M4 22H96" fill="none" stroke="url(#envelopeArrowGold)" stroke-width="7" stroke-linecap="round"/>
+            <path class="arrow-head" d="M86 8L130 22L86 36Z" fill="url(#envelopeArrowGold)" stroke="#fff4bd" stroke-width="2" stroke-linejoin="round" filter="url(#envelopeArrowGlow)"/>
+          </svg>
+        </div>
+        <span class="guidance-label">Bấm vào lá thư nhé!</span>
+      </div>
+    </section>
+
+    <section id="letterOverlay" class="letter-overlay" aria-label="Lá thư tình" aria-hidden="true">
+      <div class="letter-wrap">
+        <article class="letter">
+          <div class="letter-border"></div>
+          <div class="letter-date">31 · 12 · 2026</div>
+          <div class="letter-copy">
+            <p class="letter-title">Gửi Wyn</p>
+            <p>Lại là mình đây!</p>   
+            <p>Một lá thư nhỏ dành cho cậu, vào đêm trước khi năm mới bắt đầu.</p>
+            <p>Mình muốn được cùng cậu ngắm pháo hoa trong khoảnh khắc cuối cùng của năm nay, cùng nhìn lại một năm 2026 đã qua và nhẹ nhàng khép lại những điều cũ, để đón chờ một hành trình mới.</p>
+            <p>Chúc cậu bước sang năm 2027 với thật nhiều sức khỏe, bình an và niềm vui. Mong rằng những dự định cậu ấp ủ sẽ dần trở thành hiện thực, những điều cậu mong chờ sẽ đến đúng lúc và những ngày tháng phía trước sẽ mang đến cho cậu thật nhiều điều dịu dàng.</p>
+            <p>Và nếu có một điều mình mong nhất trong năm 2027, thì đó là vẫn được đồng hành cùng cậu, chứng kiến cậu trưởng thành, vui vẻ và hạnh phúc hơn mỗi ngày.</p>
+            <p>Thôi, Pháo hoa sắp sáng rồi! Ra cửa thôi!, mình đang chờ cậu!</p>
+            <p class="letter-signature">From tobi with love ❤️</p>
+          </div>
+          <button id="closeLetter" class="close-letter" type="button" aria-label="Đóng thư">×</button>
+          <div id="closeGuide" class="guidance-group close-guide" aria-hidden="true">
+            <div class="attention-ring"></div>
+            <div class="guidance-arrow">
+              <svg viewBox="0 0 130 44" role="presentation">
+                <defs>
+                  <linearGradient id="closeArrowGold" x1="0" x2="1">
+                    <stop offset="0" stop-color="#fff8dc"/>
+                    <stop offset=".55" stop-color="#f3ce78"/>
+                    <stop offset="1" stop-color="#fff4bd"/>
+                  </linearGradient>
+                  <filter id="closeArrowGlow" x="-30%" y="-90%" width="160%" height="280%">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <path class="arrow-tail" d="M4 22H96" fill="none" stroke="url(#closeArrowGold)" stroke-width="7" stroke-linecap="round"/>
+                <path class="arrow-head" d="M86 8L130 22L86 36Z" fill="url(#closeArrowGold)" stroke="#fff4bd" stroke-width="2" stroke-linejoin="round" filter="url(#closeArrowGlow)"/>
+              </svg>
+            </div>
+            <span class="guidance-label">Đọc xong, đóng thư nhé!</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="finalScene" class="scene final-scene" aria-label="Thông điệp cuối">
+      <div id="boyFinal" class="boy final-boy" aria-label="Chàng trai đang cầm hoa và bảng">
+        <div class="boy-shadow"></div>
+        <div class="head">
+          <div class="hair"></div>
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="face">
+            <div class="brow left"></div>
+            <div class="brow right"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="nose"></div>
+            <div class="smile"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+          </div>
+        </div>
+        <div class="scarf"></div>
+        <div class="body">
+          <div class="coat"></div>
+          <div class="shirt"></div>
+          <div class="arm left-arm"></div>
+          <div class="arm right-arm"></div>
+          <div class="hand left-hand"></div>
+          <div class="hand right-hand"></div>
+        </div>
+        <div class="legs">
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+        <div class="bouquet">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="signboard">
+          <span>Ra cửa đi, mình đang chờ</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/fireworks.js"></script>
+  <script src="js/flowers.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene-manager.js"></script>
+</body>
+</html>
